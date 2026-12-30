@@ -60,7 +60,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(9,13,20,.9);backdrop-filt
 <div><div class="eyebrow">Сервіс акумуляторів · Хмельницький</div>
 <h1>Повертаємо<br><em>енергію</em> вашим<br>пристроям.</h1>
 <p class="lead">Ремонт, діагностика та перепакування акумуляторів для електроінструменту, електросамокатів і електровелосипедів.</p>
-<div class="actions"><a class="btn primary" href="tel:+380985484777">☎ Замовити ремонт</a><a class="btn secondary" href="#services">Наші послуги&nbsp; ↓</a><button class="store-cta" type="button" onclick="showStore()" aria-label="Відкрити магазин Battery Master"><span class="store-bolt" aria-hidden="true">🔋</span><span class="store-cta-copy"><strong>МАГАЗИН BATTERY</strong><small>Обирай. Купуй. Користуйся.</small></span><span class="store-new">NEW!</span></button></div>
+<div class="actions"><a class="btn primary" href="tel:+380985484777">☎ Замовити ремонт</a><a class="btn secondary" href="#services">Наші послуги&nbsp; ↓</a><button class="store-cta" type="button" onclick="showStore()" aria-label="Відкрити магазин Battery Master"><span class="store-bolt" aria-hidden="true">🔋</span><span class="store-cta-copy"><strong>НАШ МАГАЗИН</strong><small>Обирай. Купуй. Користуйся.</small></span><span class="store-new">NEW!</span></button></div>
 <div class="small-note">Потрібна консультація? Зателефонуйте — обговоримо вашу батарею.</div>
 <div class="stats"><div class="stat"><b>Діагностика</b><span>Пошук причини несправності</span></div><div class="stat"><b>Перепакування</b><span>Заміна елементів живлення</span></div><div class="stat"><b>Різні формати</b><span>Інструмент і транспорт</span></div></div>
 </div>
@@ -101,8 +101,45 @@ let products=JSON.parse(localStorage.getItem('bm_products')||'null')||defaultPro
 function saveProducts(){localStorage.setItem('bm_products',JSON.stringify(products));renderProducts()}
 function renderProducts(){const list=document.getElementById('product-list'),admin=document.getElementById('admin-products');if(!list)return;list.innerHTML=products.map(p=>`<article class="product"><img src="${p.image}" alt="${escapeHtml(p.name)}"><div class="product-body"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.desc)}</p><div class="product-price">${escapeHtml(p.price||'Уточнюйте')}</div><div class="product-actions"><a class="btn primary" href="viber://chat?number=%2B380985484777">Замовити у Viber</a><a class="btn secondary" href="tel:+380985484777">Зателефонувати</a></div></div></article>`).join('');if(admin)admin.innerHTML=products.map(p=>`<div class="admin-item"><span>${escapeHtml(p.name)}</span><span><button class="btn secondary" onclick="editProduct('${p.id}')">Редагувати</button> <button class="btn secondary" onclick="deleteProduct('${p.id}')">Видалити</button></span></div>`).join('')||'Товарів поки немає'}
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showStore(){document.querySelector('main').querySelectorAll(':scope > section').forEach(x=>x.style.display='none');document.getElementById('store').classList.add('active');document.getElementById('store').style.display='block';document.getElementById('store').scrollIntoView({behavior:'smooth'});renderProducts()}
-function hideStore(){document.querySelector('main').querySelectorAll(':scope > section').forEach(x=>{x.style.display='';});document.getElementById('store').classList.remove('active');document.getElementById('store').style.display='none';document.getElementById('top').scrollIntoView({behavior:'smooth'})}
+function showStore(){
+  document.querySelector('main').querySelectorAll(':scope > section').forEach(section=>{
+    if(section.id!=='store') section.style.display='none';
+  });
+  const store=document.getElementById('store');
+  store.classList.add('active');
+  store.style.display='block';
+  history.replaceState(null,'','#store');
+  store.scrollIntoView({behavior:'smooth',block:'start'});
+  renderProducts();
+}
+function showMainSection(id){
+  const target=document.getElementById(id);
+  if(!target || id==='store') return;
+  document.querySelector('main').querySelectorAll(':scope > section').forEach(section=>{
+    section.style.display=section.id==='store'?'none':'';
+  });
+  const store=document.getElementById('store');
+  store.classList.remove('active');
+  store.style.display='none';
+  history.replaceState(null,'','#'+id);
+  target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function hideStore(){
+  document.querySelector('main').querySelectorAll(':scope > section').forEach(section=>{
+    section.style.display=section.id==='store'?'none':'';
+  });
+  document.getElementById('store').classList.remove('active');
+  history.replaceState(null,'','#top');
+  document.getElementById('top').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('header nav a[href^="#"]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    const id=link.getAttribute('href').slice(1);
+    if(id==='store') return;
+    event.preventDefault();
+    showMainSection(id);
+  });
+});
 function openAdmin(){document.getElementById('admin-panel').classList.add('open');const ok=sessionStorage.getItem('bm_admin_auth')==='yes';document.getElementById('admin-login').style.display=ok?'none':'block';document.getElementById('admin-content').style.display=ok?'block':'none';if(ok)renderProducts()}
 function loginAdmin(){const u=document.getElementById('admin-user').value;const p=document.getElementById('admin-pass').value;if(u==='xagoluyxa'&&p==='Xaxa1234567xaxa'){sessionStorage.setItem('bm_admin_auth','yes');document.getElementById('admin-login').style.display='none';document.getElementById('admin-content').style.display='block';document.getElementById('login-error').textContent='';renderProducts()}else{document.getElementById('login-error').textContent='Неправильний логін або пароль'}}
 function logoutAdmin(){sessionStorage.removeItem('bm_admin_auth');document.getElementById('admin-content').style.display='none';document.getElementById('admin-login').style.display='block';document.getElementById('admin-pass').value='';closeAdmin()}
