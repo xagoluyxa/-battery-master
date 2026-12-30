@@ -47,7 +47,28 @@ header{position:sticky;top:0;z-index:5;background:rgba(9,13,20,.9);backdrop-filt
 .service-detail .detail-cta{display:inline-flex;margin-top:8px;background:var(--lime);color:#10150a;border-radius:8px;padding:9px 13px;font-size:13px;font-weight:850}
 @media(max-width:600px){.service-card>.service-thumb{height:175px}.service-detail img{height:170px}.service-card:after{font-size:12px}}
 
-</style>
+
+/* EcoFlow & inverter service landing section */
+.eco-cta-wrap{padding:24px 0 12px;background:#080f18}
+.eco-cta{display:block;border:1px solid rgba(0,190,255,.65);border-radius:18px;overflow:hidden;box-shadow:0 0 24px rgba(0,160,255,.18);transition:transform .2s ease,box-shadow .2s ease}
+.eco-cta:hover,.eco-cta:focus-visible{transform:translateY(-3px);box-shadow:0 0 34px rgba(0,190,255,.4);outline:2px solid #20caff;outline-offset:3px}
+.eco-cta img{display:block;width:100%;height:auto}
+.eco-page{scroll-margin-top:112px;display:none;padding:46px 0 70px;background:radial-gradient(ellipse at 80% 0%,rgba(0,135,220,.14),transparent 48%),#08111c;min-height:65vh}
+.eco-page.active{display:block}
+.eco-page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.eco-page h2{font-size:clamp(28px,4vw,44px);margin:8px 0 12px;color:#f5f9ff}
+.eco-page .eco-lead{max-width:850px;color:#c4d2df;line-height:1.7}
+.eco-services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
+.eco-service{padding:20px;border:1px solid rgba(44,177,255,.25);border-radius:14px;background:linear-gradient(145deg,#111f2d,#0b1520)}
+.eco-service h3{margin:0 0 8px;color:#eaf7ff}.eco-service p{margin:0;color:#b9c8d6;line-height:1.6}
+.eco-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}
+.eco-gallery figure{margin:0;border:1px solid rgba(44,177,255,.3);border-radius:14px;overflow:hidden;background:#0d1925}
+.eco-gallery img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.eco-gallery figcaption{padding:12px 14px;color:#d8e8f5;font-size:14px}
+.eco-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+@media(max-width:650px){.eco-services-grid,.eco-gallery{grid-template-columns:1fr}.eco-page{scroll-margin-top:118px;padding:38px 0 50px}.eco-cta-wrap{padding:16px 0 8px}}
+
+ .eco-return-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 24px;padding:12px 14px;border:1px solid rgba(44,177,255,.28);border-radius:14px;background:rgba(7,20,32,.88)} .eco-return-nav span{font-size:11px;letter-spacing:.08em;color:#8dbbd5;font-weight:800;margin-right:4px} .eco-return-nav button{appearance:none;border:1px solid rgba(38,184,255,.4);border-radius:999px;padding:9px 13px;background:linear-gradient(135deg,#10283a,#0a1724);color:#eaf8ff;font:inherit;font-size:13px;font-weight:700;cursor:pointer} .eco-return-nav button:hover,.eco-return-nav button:focus-visible{border-color:#23c8ff;box-shadow:0 0 14px rgba(0,190,255,.3);outline:none;color:#fff} @media(max-width:650px){.eco-return-nav{gap:7px}.eco-return-nav span{width:100%}.eco-return-nav button{font-size:12px;padding:8px 11px}}</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -65,6 +86,28 @@ header{position:sticky;top:0;z-index:5;background:rgba(9,13,20,.9);backdrop-filt
 <div class="stats"><div class="stat"><b>Діагностика</b><span>Пошук причини несправності</span></div><div class="stat"><b>Перепакування</b><span>Заміна елементів живлення</span></div><div class="stat"><b>Різні формати</b><span>Інструмент і транспорт</span></div></div>
 </div>
 <div class="visual" aria-label="Стилізована ілюстрація акумуляторного блока"><span class="spark s1">✳</span><span class="spark s2">✦</span><div class="battery"><div class="battery-label">BATTERY MASTER</div></div><div class="visual-caption"><span>Battery repair</span><span>Khmelnytskyi · UA</span></div></div>
+</div></section>
+<section class="eco-cta-wrap" id="eco-promo"><div class="wrap"><button class="eco-cta" type="button" onclick="showEcoService()" aria-label="Відкрити послуги ремонту EcoFlow та інверторів"><img src="ecoflow-service-button.png" alt="Battery Master — ремонт EcoFlow та інверторів. Натисніть для деталей"></button></div></section>
+<section class="eco-page" id="eco-service"><div class="wrap">
+<div class="eco-return-nav" aria-label="Навігація сайтом">
+  <span>ПЕРЕЙТИ ДО РОЗДІЛУ:</span>
+  <button type="button" onclick="showMainSection('top')">Головна</button>
+  <button type="button" onclick="showMainSection('services')">Послуги</button>
+  <button type="button" onclick="showMainSection('process')">Як працюємо</button>
+  <button type="button" onclick="showMainSection('about')">Про майстерню</button>
+  <button type="button" onclick="showMainSection('contacts')">Контакти</button>
+</div>
+<div class="eco-page-head"><div><div class="kicker">BATTERY MASTER · ХМЕЛЬНИЦЬКИЙ</div><h2>Ремонт EcoFlow та інверторів</h2><p class="eco-lead">Діагностика, пошук несправностей і ремонт портативних зарядних станцій та інверторів. Після погодження робіт перевіряємо пристрій і тестуємо його роботу.</p></div><button class="btn secondary" type="button" onclick="showMainSection('top')">← На головну</button></div>
+<div class="eco-services-grid">
+<div class="eco-service"><h3>Діагностика</h3><p>Перевірка живлення, заряджання, виходів, системних помилок і вузлів пристрою.</p></div>
+<div class="eco-service"><h3>Ремонт електроніки</h3><p>Пошук несправностей на платах керування та силових платах, перевірка компонентів.</p></div>
+<div class="eco-service"><h3>Акумуляторний блок</h3><p>Перевірка батарейного блока, з’єднань, балансування та системи керування акумулятором.</p></div>
+<div class="eco-service"><h3>Інвертори та виходи</h3><p>Діагностика перетворювача, силових елементів, вентиляторів і вихідних ланцюгів.</p></div>
+</div>
+<div class="section-head"><div><div class="kicker">ФОТОГАЛЕРЕЯ</div><h2>Приклади розібраного обладнання</h2></div><p class="section-sub">Ілюстрації обладнання та внутрішніх вузлів для ознайомлення.</p></div>
+<div class="eco-gallery"><figure><img src="ecoflow-open-repair.png" alt="Розібрана зарядна станція EcoFlow та електронні плати на робочому столі"></figure><figure><img src="ecoflow-repair-detail.png" alt="Внутрішні компоненти інвертора та зарядної станції"></figure></div>
+<p class="eco-lead">Надішліть модель пристрою та опишіть несправність — зорієнтуємо щодо подальшої діагностики.</p>
+<div class="eco-actions"><a class="btn primary" href="tel:+380985484777">☎ Замовити ремонт</a><a class="btn secondary" href="viber://chat?number=%2B380985484777">Написати у Viber</a><button class="btn secondary" type="button" onclick="showMainSection('top')">← Повернутися на сайт</button></div>
 </div></section>
 <section id="services"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Що ми ремонтуємо</div><h2>Послуги майстерні</h2></div><p class="section-sub">Підбираємо рішення залежно від стану батареї, її конструкції та потреб пристрою.</p></div>
@@ -112,12 +155,20 @@ function showStore(){
   store.scrollIntoView({behavior:'smooth',block:'start'});
   renderProducts();
 }
+function showEcoService(){
+  document.querySelector('main').querySelectorAll(':scope > section').forEach(section=>{section.style.display=section.id==='eco-service'?'block':'none';});
+  document.getElementById('eco-service').classList.add('active');
+  document.getElementById('store').classList.remove('active');
+  history.replaceState(null,'','#eco-service');
+  document.getElementById('eco-service').scrollIntoView({behavior:'smooth',block:'start'});
+}
 function showMainSection(id){
   const target=document.getElementById(id);
   if(!target || id==='store') return;
   document.querySelector('main').querySelectorAll(':scope > section').forEach(section=>{
     section.style.display=section.id==='store'?'none':'';
   });
+  document.getElementById('eco-service').classList.remove('active');
   const store=document.getElementById('store');
   store.classList.remove('active');
   store.style.display='none';
@@ -129,6 +180,7 @@ function hideStore(){
     section.style.display=section.id==='store'?'none':'';
   });
   document.getElementById('store').classList.remove('active');
+  document.getElementById('eco-service').classList.remove('active');
   history.replaceState(null,'','#top');
   document.getElementById('top').scrollIntoView({behavior:'smooth',block:'start'});
 }
