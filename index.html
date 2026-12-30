@@ -68,7 +68,25 @@ header{position:sticky;top:0;z-index:5;background:rgba(9,13,20,.9);backdrop-filt
 .eco-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 @media(max-width:650px){.eco-services-grid,.eco-gallery{grid-template-columns:1fr}.eco-page{scroll-margin-top:118px;padding:38px 0 50px}.eco-cta-wrap{padding:16px 0 8px}}
 
- .eco-return-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 24px;padding:12px 14px;border:1px solid rgba(44,177,255,.28);border-radius:14px;background:rgba(7,20,32,.88)} .eco-return-nav span{font-size:11px;letter-spacing:.08em;color:#8dbbd5;font-weight:800;margin-right:4px} .eco-return-nav button{appearance:none;border:1px solid rgba(38,184,255,.4);border-radius:999px;padding:9px 13px;background:linear-gradient(135deg,#10283a,#0a1724);color:#eaf8ff;font:inherit;font-size:13px;font-weight:700;cursor:pointer} .eco-return-nav button:hover,.eco-return-nav button:focus-visible{border-color:#23c8ff;box-shadow:0 0 14px rgba(0,190,255,.3);outline:none;color:#fff} @media(max-width:650px){.eco-return-nav{gap:7px}.eco-return-nav span{width:100%}.eco-return-nav button{font-size:12px;padding:8px 11px}}</style>
+ .eco-return-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 24px;padding:12px 14px;border:1px solid rgba(44,177,255,.28);border-radius:14px;background:rgba(7,20,32,.88)} .eco-return-nav span{font-size:11px;letter-spacing:.08em;color:#8dbbd5;font-weight:800;margin-right:4px} .eco-return-nav button{appearance:none;border:1.5px solid #19c8ff;border-radius:999px;padding:9px 15px;background:linear-gradient(135deg,rgba(0,92,145,.42),rgba(3,18,31,.96));color:#f3fcff;font:inherit;font-size:13px;font-weight:800;letter-spacing:.01em;cursor:pointer;text-shadow:0 0 8px rgba(70,215,255,.55);box-shadow:0 0 7px rgba(0,190,255,.42),inset 0 0 10px rgba(0,160,255,.13);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease} .eco-return-nav button:hover,.eco-return-nav button:focus-visible{transform:translateY(-1px);border-color:#8ceaff;box-shadow:0 0 8px #00bfff,0 0 22px rgba(0,190,255,.72),inset 0 0 14px rgba(0,190,255,.24);outline:none;color:#fff} @media(max-width:650px){.eco-return-nav{gap:7px}.eco-return-nav span{width:100%}.eco-return-nav button{font-size:12px;padding:8px 11px}}
+/* Battery Master: unified vivid cyan neon theme */
+:root{--neon:#16cfff;--neon-soft:#75e7ff;--neon-glow:rgba(0,190,255,.62)}
+header{background:rgba(4,12,23,.94);border-bottom:1px solid rgba(22,207,255,.42);box-shadow:0 4px 24px rgba(0,160,255,.12)}
+header nav a{color:#e9faff;text-shadow:0 0 8px rgba(50,205,255,.28);transition:color .2s,text-shadow .2s}
+header nav a:hover,header nav a:focus-visible{color:#fff;text-shadow:0 0 7px #19cfff,0 0 18px #008cff;outline:none}
+.nav-cta{border:1.5px solid var(--neon)!important;background:linear-gradient(135deg,#07527b,#071b30)!important;color:#f4fdff!important;box-shadow:0 0 8px rgba(0,190,255,.48),inset 0 0 12px rgba(0,190,255,.18);text-shadow:0 0 8px rgba(100,225,255,.55)}
+.nav-cta:hover,.nav-cta:focus-visible{box-shadow:0 0 12px #00bfff,0 0 25px rgba(0,190,255,.6)!important}
+.btn.primary,.btn.secondary{border:1.5px solid #24d4ff;background:linear-gradient(135deg,#07527b,#071a2d);color:#f5fdff;box-shadow:0 0 8px rgba(0,190,255,.42),inset 0 0 12px rgba(0,160,255,.14);text-shadow:0 0 8px rgba(100,225,255,.42)}
+.btn.primary:hover,.btn.secondary:hover,.btn.primary:focus-visible,.btn.secondary:focus-visible{border-color:#a1efff;box-shadow:0 0 10px #00bfff,0 0 24px rgba(0,190,255,.65),inset 0 0 14px rgba(0,190,255,.2);transform:translateY(-2px);outline:none}
+.store-cta{border:1.5px solid #16cfff;background:linear-gradient(135deg,#07527b 0%,#071a2d 72%,#10334b 100%);box-shadow:0 0 9px rgba(0,190,255,.55),inset 0 0 14px rgba(0,160,255,.18);color:#f4fdff}
+.store-cta:before{background:linear-gradient(110deg,transparent 10%,rgba(42,211,255,.22) 48%,transparent 82%)}
+.store-cta:hover,.store-cta:focus-visible{border-color:#9ceeff;box-shadow:0 0 12px #00bfff,0 0 28px rgba(0,190,255,.7);outline:none}
+.store-bolt{background:linear-gradient(145deg,#16cfff,#0873b5);box-shadow:0 0 14px rgba(0,190,255,.6),inset 0 1px 0 #fff8}
+.store-new{border-color:#8ceaff;background:linear-gradient(135deg,#9af0ff,#16aee8 58%,#075b91);color:#061522;box-shadow:0 0 13px rgba(0,190,255,.72)}
+.phone-under,.viber-top{color:#9beaff;text-shadow:0 0 8px rgba(0,190,255,.55)}
+.actions .btn,.store-cta,.nav-cta{transition:all .2s ease}
+
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
